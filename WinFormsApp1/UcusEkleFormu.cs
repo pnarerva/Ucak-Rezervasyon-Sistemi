@@ -21,7 +21,7 @@ namespace Uçak_Rezervasyon_Sistemi
             List<Ucak> ucaklar = Ucak.TumUcaklariGetir();
 
             cmbUcaklar.DataSource = ucaklar;
-            cmbUcaklar.DisplayMember = "Model";
+            cmbUcaklar.DisplayMember = "UcakBilgi";
             cmbUcaklar.ValueMember = "Id";
 
             if (ucaklar.Count == 0)
@@ -70,7 +70,12 @@ namespace Uçak_Rezervasyon_Sistemi
                 }
 
                 Ucak secilenUcak = (Ucak)cmbUcaklar.SelectedItem;
-
+                if (!Ucus.UcakMusaitMi(secilenUcak.Id, dateTimePicker1.Value))
+                {
+                    MessageBox.Show($"DİKKAT! Seçilen uçak ({secilenUcak.SeriNo}) bu saat aralığında başka bir uçuşta görevli.\n\nLütfen uçuş saatini en az 4 saat ileri/geri alın veya başka bir uçak seçin.",
+                                    "Planlama Çakışması", MessageBoxButtons.OK, MessageBoxIcon.Stop);
+                    return; // İşlemi durdur, kaydetme.
+                }
                 Ucus yeniUcus = new Ucus
                 {
                     UcusNo = ucusNo,

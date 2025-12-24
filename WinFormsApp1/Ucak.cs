@@ -81,5 +81,12 @@ namespace Uçak_Rezervasyon_Sistemi
                 return db.Ucaklar.Find(id);
             }
         }
+        public string UcakBilgi
+        {
+            get
+            {
+                return $"{Model} (Seri No: {SeriNo})";
+            }
+        }
     }
 }

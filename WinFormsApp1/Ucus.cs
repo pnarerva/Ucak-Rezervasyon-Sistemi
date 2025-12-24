@@ -125,5 +125,24 @@ namespace Uçak_Rezervasyon_Sistemi
                          .ToList();
             }
         }
+        public static bool UcakMusaitMi(int ucakId, DateTime istenenTarih, int haricTutulacakUcusId = 0)
+        {
+            using (var db = new UygulamaDbContext())
+            {
+                //Bir uçak seferden en az 4 saat sonra yeni sefere çıkabilir. Bu yüzden seçilen saatin 4 saat öncesi ve 4 saat sonrasına bakıyoruz.
+                DateTime altSinir = istenenTarih.AddHours(-4);
+                DateTime ustSinir = istenenTarih.AddHours(4);
+
+                bool cakismaVar = db.Ucuslar
+                    .Include(u => u.AtananUcak)
+                    .Any(u => u.AtananUcak.Id == ucakId &&
+                              u.AktifMi == true &&
+                              u.Id != haricTutulacakUcusId &&
+                              u.KalkisZamani > altSinir &&
+                              u.KalkisZamani < ustSinir);
+
+                return !cakismaVar;
+            }
+        }
     }
 }
