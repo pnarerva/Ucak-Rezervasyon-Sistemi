@@ -26,7 +26,10 @@ namespace Uçak_Rezervasyon_Sistemi
             try
             {
                 var hamListe = _mevcutMusteri.GecmisUcuslariGetir();
-                var aktifRezervasyonlar = hamListe.Where(r => r.AktifMi).ToList();
+                var aktifRezervasyonlar = hamListe.Where(r => 
+                r.AktifMi &&
+                r.UcusBilgisi != null &&
+                r.UcusBilgisi.KalkisZamani > DateTime.Now).ToList();
 
                 var gridListesi = aktifRezervasyonlar.Select(r => new
                 {
