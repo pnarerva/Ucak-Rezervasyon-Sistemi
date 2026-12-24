@@ -1,85 +1,65 @@
-## Açıklama
-Uçak Bileti Rezervasyon Sistemi, Windows Forms ve Entity Framework Core kullanarak geliştirilmiş bir masaüstü uygulamasıdır. Sistem, müşterilerin uçak bileti rezervasyonu yapmasını ve yöneticilerin uçak, uçuş ve kupon bilgilerini yönetmesini sağlar.
+# Flight Reservation System
 
-## Gereksinimler
-- .NET Framework 4.7.2 veya sonrası
-- Visual Studio 2019 veya sonrası
-- Windows işletim sistemi
-- SQLite (veritabanı için)
+A Windows desktop app for booking flights. Customers search for flights, pick a seat and use coupons, while admins manage planes, flights and coupons. The interface is in Turkish.
 
-## Kurulum
-1. Projeyi klonlayın veya indirin
-2. Visual Studio'da `UçakRezervasyonSistemi.sln` dosyasını açın
-3. Çözümü derleyin (Build → Build Solution)
-4. Veritabanı migration'ları otomatik olarak uygulanacaktır
+[Türkçe README](README.tr.md)
 
-## Başlatma
-Uygulamayı çalıştırmak için F5 tuşuna basın veya aşağıdaki komutu kullanın:
-```
+## Features
+
+**Customers**
+
+- Register and log in; the username is generated automatically
+- Search upcoming flights by origin, destination and date
+- Pick a seat on a map that shows business, economy and taken seats
+- Apply a coupon, once per customer
+- See active and completed reservations, and cancel upcoming ones
+
+**Admins**
+
+- Add, update and delete planes and flights
+- Create coupons with a percentage or fixed discount and an expiry date
+- View all customers and reservations
+- Add other admins
+
+A plane can't be assigned to two flights that depart less than 4 hours apart.
+
+## How prices work
+
+Each flight has a base price, which changes with these rules:
+
+| Rule | Effect |
+| --- | --- |
+| Weekend departure | +15% |
+| June to August | +20% |
+| More than 50%, 70% or 90% full | +10%, +30% or +50% |
+| Booked more than 90 days ahead | −30% |
+| Booked more than 30 days ahead | −10% |
+| Less than 7 days left | +35% |
+| Less than 3 days left | +50% |
+| Business class | 2.5 times the price |
+
+Coupon discounts are applied last.
+
+## Built with
+
+C#, .NET 8, Windows Forms, Entity Framework Core 9 and SQLite
+
+## Made by
+
+[Pınar Erva Gündağ](https://github.com/pnarerva) and [Beyza Nur Ulukuş](https://github.com/beyzanurulukus1)
+
+## Getting started
+
+You need Windows and the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
+
+```bash
+git clone https://github.com/pnarerva/flight-reservation-system.git
+cd flight-reservation-system/WinFormsApp1
 dotnet run
 ```
 
-## Özellikler
+You can also open `UçakRezervasyonSistemi.sln` in Visual Studio 2022 and press F5.
 
-### Müşteri Özellikleri
-- **Kullanıcı Hesabı**: Kayıt olma ve giriş yapma
-- **Uçuş Arama**: Kalkış/varış noktası ve tarihine göre uçuş arama
-- **Rezervasyon Yapma**: Seçilen uçuş için koltuk seçerek rezervasyon
-- **Kupon Uygulanması**: İndirim kuponlarını rezervasyona ekleyebilme
-- **Rezervasyon Görüntüleme**: Aktif ve geçmiş rezervasyonları görüntüleme
-- **Rezervasyon İptali**: Aktif rezervasyonları iptal etme
+The database is set up on the first run. Log in as an admin with username `admin` and password `1234`, and add a flight with a future date. Then register as a customer to book it.
 
-### Yönetici Özellikleri
-- **Yönetici Kontrol Paneli**: Sistemin tamamını yönetebilme
-- **Uçak Yönetimi**: 
-  - Uçak ekleme/güncelleme/silme
-  - Ekonomi ve Business sınıfı kapasite tanımlama
-  - Uçak listesini görüntüleme
-- **Uçuş Yönetimi**: 
-  - Uçuş ekleme/güncelleme/silme
-  - Uçuş listesini görüntüleme
-  - Dinamik fiyatlandırma (hafta sonu, mevsim vb.)
-- **Kupon Yönetimi**: 
-  - İndirim kuponları oluşturma
-  - Yüzde ve tutar indirim desteği
-  - Son kullanma tarihi belirleme
-- **Müşteri Yönetimi**: Kayıtlı müşterileri görüntüleme
-- **Rezervasyon Görüntüleme**: Tüm rezervasyonları yönetme
-
-## Teknoloji Stack
-- **Framework**: Windows Forms (.NET)
-- **ORM**: Entity Framework Core
-- **Veritabanı**: SQLite
-- **Dil**: C#
-
-## Veritabanı Yapısı
-Sistem aşağıdaki ana tablolara sahiptir:
-- **Adminler**: Yönetici hesapları
-- **Musteriler**: Müşteri hesapları ve bilgileri
-- **Ucaklar**: Uçak bilgileri ve kapasiteleri
-- **Ucuslar**: Uçuş bilgileri (kalkış/varış, saati, fiyat vb.)
-- **Rezervasyonlar**: Müşteri rezervasyonları
-- **Kuponlar**: İndirim kuponları
-
-## Dinamik Fiyatlandırma
-Sistem otomatik olarak fiyatları şu faktörlere göre ayarlar:
-- **Hafta Sonu Zammı**: Cumartesi ve Pazar günleri %15 zamla
-- **Mevsimsel Fiyatlandırma**: Yaz sezonu (Haziran-Ağustos) %20 zamla
-- **İndirim Kuponları**: Yüzde ve tutar bazlı indirimler
-
-## Güvenlik
-- Kullanıcı giriş doğrulaması
-- TC Kimlik Numarası ve telefon numarası validasyonu
-- Kupon son kullanma tarihi kontrolü
-- Kapasite yönetimi ve negatif değer engelleme
-
-## Ana Ekranlar
-1. **Ana Sayfa**: Müşteri/Yönetici seçimi
-2. **Müşteri Giriş/Kayıt**: Hesap yönetimi
-3. **Uçuş Arama**: Uçuş arama ve filtreleme
-4. **Koltuk Seçimi**: İnteraktif koltuk seçim ekranı
-5. **Rezervasyon Yönetimi**: Müşteri rezervasyonlarını görüntüleme
-6. **Yönetici Kontrol Paneli**: Tüm yönetim işlemleri
-
-## Lisans
-Bu proje MIT Lisansı altında lisanslanmıştır.
+> This is a learning project. Passwords are stored as plain text, so don't enter real personal data.
